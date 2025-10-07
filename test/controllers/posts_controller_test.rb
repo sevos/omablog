@@ -11,7 +11,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get posts_url
     assert_response :success
-    assert_select "h1", @post.title
+    assert_select "h2", @post.title
+    assert_select "h1", "Blog"
   end
 
   test "should get new" do

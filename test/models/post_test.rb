@@ -47,4 +47,34 @@ class PostTest < ActiveSupport::TestCase
 
     assert_equal "Bold and italic text.", post.excerpt
   end
+
+  test "should skip empty paragraphs in excerpt" do
+    post = Post.create(
+      title: "Test Post",
+      content: "<h3>Heading</h3><p><br></p><p>First real paragraph.</p>"
+    )
+
+    assert_equal "First real paragraph.", post.excerpt
+  end
+
+  test "should truncate long excerpts" do
+    long_text = "A" * 300
+    post = Post.create(
+      title: "Test Post",
+      content: "<p>#{long_text}</p>"
+    )
+
+    excerpt = post.excerpt(length: 100)
+    assert excerpt.length <= 104 # 100 + "..."
+    assert excerpt.end_with?("...")
+  end
+
+  test "should not truncate short excerpts" do
+    post = Post.create(
+      title: "Test Post",
+      content: "<p>Short text.</p>"
+    )
+
+    assert_equal "Short text.", post.excerpt(length: 100)
+  end
 end

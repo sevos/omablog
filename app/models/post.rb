@@ -5,13 +5,21 @@ class Post < ApplicationRecord
 
   before_validation :generate_slug, on: :create
 
-  def excerpt
+  def excerpt(length: 200)
     return nil if content.blank?
 
-    # Extract the first paragraph from the rich text content
+    # Extract the first non-empty paragraph from the rich text content
     doc = Nokogiri::HTML::DocumentFragment.parse(content.to_s)
-    first_paragraph = doc.css("p").first
-    first_paragraph&.text&.strip
+
+    # Find first paragraph with actual text content
+    first_paragraph = doc.css("p").find do |p|
+      p.text.strip.present?
+    end
+
+    return nil unless first_paragraph
+
+    text = first_paragraph.text.strip
+    text.length > length ? "#{text[0...length].strip}..." : text
   end
 
   def to_param
