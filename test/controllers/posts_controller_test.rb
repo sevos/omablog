@@ -72,4 +72,35 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to posts_url
   end
+
+  test "should only show published posts on index" do
+    # Create a future post
+    future_post = Post.create(
+      title: "Future Post",
+      content: "<p>Future content</p>",
+      published_at: 2.days.from_now
+    )
+
+    get posts_url
+    assert_response :success
+
+    # Should show the published post from setup
+    assert_select "h2", text: @post.title, count: 1
+
+    # Should NOT show future posts
+    assert_select "h2", text: future_post.title, count: 0
+  end
+
+  test "should show past published posts on index" do
+    past_post = Post.create(
+      title: "Past Post",
+      content: "<p>Past content</p>",
+      published_at: 2.days.ago
+    )
+
+    get posts_url
+    assert_response :success
+
+    assert_select "h2", text: past_post.title, count: 1
+  end
 end

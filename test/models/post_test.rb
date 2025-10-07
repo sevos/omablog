@@ -77,4 +77,16 @@ class PostTest < ActiveSupport::TestCase
 
     assert_equal "Short text.", post.excerpt(length: 100)
   end
+
+  test "should set published_at to current time on create when nil" do
+    post = Post.create(title: "New Post")
+    assert_not_nil post.published_at
+    assert_in_delta Time.current, post.published_at, 1.second
+  end
+
+  test "should preserve published_at when explicitly set" do
+    future_time = 2.days.from_now
+    post = Post.create(title: "Future Post", published_at: future_time)
+    assert_equal future_time.to_i, post.published_at.to_i
+  end
 end

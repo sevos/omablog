@@ -86,6 +86,7 @@ posts_data.each_with_index do |post_data, index|
   Post.create!(
     title: post_data[:title],
     content: post_data[:content],
+    published_at: (8 - index).days.ago,
     created_at: (8 - index).days.ago,
     updated_at: (8 - index).days.ago
   )

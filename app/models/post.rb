@@ -4,6 +4,9 @@ class Post < ApplicationRecord
   validates :slug, uniqueness: true
 
   before_validation :generate_slug, on: :create
+  before_create :set_published_at
+
+  scope :published, -> { where("published_at <= ?", Time.current) }
 
   def excerpt(length: 200)
     return nil if content.blank?
@@ -30,5 +33,9 @@ class Post < ApplicationRecord
 
   def generate_slug
     self.slug ||= title.parameterize if title.present?
+  end
+
+  def set_published_at
+    self.published_at ||= Time.current
   end
 end

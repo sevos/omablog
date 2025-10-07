@@ -6,7 +6,7 @@
   <% end %>
 
   <div class="text-sm text-gray-500 mb-4">
-    <%= post.created_at.strftime("%B %d, %Y") %>
+    <%= post.published_at.strftime("%B %d, %Y") %>
   </div>
 
   <% if post.excerpt.present? %>
