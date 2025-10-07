@@ -15,6 +15,24 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Blog"
   end
 
+  test "should get index with turbo_stream format" do
+    get posts_url, as: :turbo_stream
+    assert_response :success
+    assert_match "turbo-stream", response.body
+  end
+
+  test "should paginate posts" do
+    # Create enough posts to trigger pagination (default first page is 15)
+    20.times do |i|
+      Post.create(title: "Post #{i}", content: "<p>Content #{i}</p>")
+    end
+
+    get posts_url
+    assert_response :success
+    # Should show first page of results
+    assert_select "article", count: 15
+  end
+
   test "should get new" do
     get new_post_url
     assert_response :success

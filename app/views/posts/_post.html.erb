@@ -1,0 +1,28 @@
+<article class="group" id="<%= dom_id(post) %>">
+  <%= link_to post_path(post), class: "block mb-3" do %>
+    <h2 class="text-3xl font-bold mb-3 text-gray-900 group-hover:text-blue-600 transition-colors leading-tight">
+      <%= post.title %>
+    </h2>
+  <% end %>
+
+  <div class="text-sm text-gray-500 mb-4">
+    <%= post.created_at.strftime("%B %d, %Y") %>
+  </div>
+
+  <% if post.excerpt.present? %>
+    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+      <%= post.excerpt %>
+    </p>
+  <% end %>
+
+  <div class="flex items-center gap-4">
+    <%= link_to "Continue reading →", post_path(post), class: "text-blue-600 hover:text-blue-700 font-medium" %>
+    <span class="text-gray-300">|</span>
+    <%= link_to "Edit", edit_post_path(post), class: "text-sm text-gray-500 hover:text-gray-700" %>
+    <%= button_to "Delete", post_path(post), method: :delete,
+        data: { turbo_confirm: "Are you sure?" },
+        class: "text-sm text-gray-500 hover:text-red-600" %>
+  </div>
+
+  <div class="mt-8 border-b border-gray-200"></div>
+</article>

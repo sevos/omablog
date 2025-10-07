@@ -1,8 +1,14 @@
 class PostsController < ApplicationController
+  include GearedPagination::Controller
   before_action :set_post, only: [:show, :edit, :update, :destroy]
 
   def index
-    @posts = Post.all.order(created_at: :desc)
+    @posts = set_page_and_extract_portion_from Post.all, ordered_by: { created_at: :desc, id: :desc }
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
   def show

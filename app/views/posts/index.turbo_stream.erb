@@ -1,0 +1,21 @@
+<%= turbo_stream.append "posts" do %>
+  <%= render @posts %>
+<% end %>
+
+<% unless @page.last? %>
+  <%= turbo_stream.update "infinite-scroll" do %>
+    <script>
+      window.dispatchEvent(new CustomEvent('update-next-page', {
+        detail: { nextPage: '<%= posts_path(page: @page.next_param) %>' }
+      }));
+    </script>
+  <% end %>
+<% else %>
+  <%= turbo_stream.update "infinite-scroll" do %>
+    <script>
+      window.dispatchEvent(new CustomEvent('update-next-page', {
+        detail: { nextPage: null }
+      }));
+    </script>
+  <% end %>
+<% end %>
