@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "chrome-devtools-mcp@latest"
+      ],
+      "env": {}
+    },
+    "tidewave": {
+      "type": "sse",
+      "url": "http://localhost:3000/tidewave/mcp"
+    }
+  }
+}
