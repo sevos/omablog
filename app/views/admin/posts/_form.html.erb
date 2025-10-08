@@ -1,4 +1,4 @@
-<%= form_with(model: post, class: "space-y-6") do |form| %>
+<%= form_with(model: [:admin, post], class: "space-y-6") do |form| %>
   <% if post.errors.any? %>
     <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
       <h2 class="font-bold mb-2"><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
@@ -27,6 +27,6 @@
 
   <div class="flex space-x-4">
     <%= form.submit class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer" %>
-    <%= link_to "Cancel", posts_path, class: "bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded" %>
+    <%= link_to "Cancel", admin_posts_path, class: "bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded" %>
   </div>
 <% end %>

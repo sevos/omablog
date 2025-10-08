@@ -4,10 +4,6 @@
     <p class="text-lg text-gray-600">Thoughts, ideas, and stories</p>
   </div>
 
-  <div class="mb-6">
-    <%= link_to "✍️ New Post", new_post_path, class: "inline-block bg-gray-900 hover:bg-gray-700 text-white font-medium py-2 px-6 rounded-lg transition-colors" %>
-  </div>
-
   <div data-controller="infinite-scroll"
        data-infinite-scroll-next-page-value="<%= @page.last? ? '' : posts_path(page: @page.next_param) %>"
        data-action="update-next-page@window->infinite-scroll#updateNextPage">

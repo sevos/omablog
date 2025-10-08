@@ -1,0 +1,9 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="mb-8">
+    <%= link_to "← Back to admin", admin_posts_path, class: "text-blue-500 hover:text-blue-700" %>
+  </div>
+
+  <h1 class="text-3xl font-bold mb-8">Edit Post</h1>
+
+  <%= render "form", post: @post %>
+</div>
