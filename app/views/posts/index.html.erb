@@ -4,6 +4,13 @@
     <p class="text-lg text-gray-600"><%= @blog.subtitle %></p>
   </div>
 
+  <% if @blog.author_bio.present? %>
+    <div class="mb-12 p-6 bg-gray-50 border border-gray-200 rounded-lg">
+      <p class="text-sm font-medium text-gray-700 mb-2">About <%= @blog.author_name %></p>
+      <p class="text-sm text-gray-600"><%= @blog.author_bio %></p>
+    </div>
+  <% end %>
+
   <div id="posts" class="space-y-12">
     <%= render @posts %>
   </div>
