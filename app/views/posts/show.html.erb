@@ -1,17 +1,17 @@
-<div class="max-w-4xl mx-auto">
+<div class="max-w-3xl mx-auto px-4 py-12">
   <div class="mb-8">
     <%= link_to "← Back to posts", posts_path, class: "text-blue-500 hover:text-blue-700" %>
   </div>
 
   <article>
     <header class="mb-8">
-      <h1 class="text-4xl font-bold mb-4"><%= @post.title %></h1>
-      <div class="text-gray-500 mb-4">
+      <h1 class="text-4xl font-bold mb-4 text-gray-900"><%= @post.title %></h1>
+      <div class="text-sm text-gray-500 mb-4">
         <%= @post.published_at.strftime("%B %d, %Y") %>
       </div>
     </header>
 
-    <div class="max-w-2xl">
+    <div class="max-w-prose">
       <%= @post.content %>
     </div>
   </article>
