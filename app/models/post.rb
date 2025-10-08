@@ -4,8 +4,8 @@ class Post < ApplicationRecord
   validates :title, presence: true
   validates :slug, uniqueness: true
 
-  before_validation :generate_slug, on: :create
   before_create :set_published_at
+  before_validation :generate_slug, on: :create
 
   scope :published, -> { where("published_at <= ?", Time.current) }
 
@@ -33,7 +33,11 @@ class Post < ApplicationRecord
   private
 
   def generate_slug
-    self.slug ||= title.parameterize if title.present?
+    return if slug.present?
+    return unless title.present?
+
+    date_prefix = (published_at || Time.current).strftime("%Y-%m-%d")
+    self.slug = "#{date_prefix}-#{title.parameterize}"
   end
 
   def set_published_at

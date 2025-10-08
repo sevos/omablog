@@ -15,12 +15,14 @@ class PostTest < ActiveSupport::TestCase
   test "should generate slug from title on create" do
     post = Post.new(title: "My First Blog Post")
     post.save
-    assert_equal "my-first-blog-post", post.slug
+    expected_date = post.published_at.strftime("%Y-%m-%d")
+    assert_equal "#{expected_date}-my-first-blog-post", post.slug
   end
 
   test "should handle special characters in slug" do
     post = Post.create(title: "Hello World! It's 2025")
-    assert_equal "hello-world-it-s-2025", post.slug
+    expected_date = post.published_at.strftime("%Y-%m-%d")
+    assert_equal "#{expected_date}-hello-world-it-s-2025", post.slug
   end
 
   test "should not generate slug if already set" do
@@ -99,5 +101,11 @@ class PostTest < ActiveSupport::TestCase
     future_time = 2.days.from_now
     post = Post.create(title: "Future Post", published_at: future_time)
     assert_equal future_time.to_i, post.published_at.to_i
+  end
+
+  test "should use published_at date in slug when explicitly set" do
+    publish_date = Date.new(2025, 10, 6)
+    post = Post.create(title: "Hotwire Deepdive", published_at: publish_date)
+    assert_equal "2025-10-06-hotwire-deepdive", post.slug
   end
 end
