@@ -1,6 +1,11 @@
 class Blog < ApplicationRecord
+  has_secure_password validations: false
+
   validates :title, presence: true
   validates :author_name, presence: true
+  validates :password, presence: true, on: :create
+  validates :password, confirmation: true, allow_blank: true
+  validates :password, length: { minimum: 6 }, allow_blank: true
   validate :singleton_guard, on: :create
 
   before_save :fetch_theme_colors, if: :theme_name_changed?

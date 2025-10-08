@@ -6,6 +6,23 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
       title: "Test Post",
       content: "<p>Test content</p>"
     )
+
+    # Ensure a blog exists with password and authenticate
+    Blog.delete_all
+    @blog = Blog.create!(
+      author_name: "Test Author",
+      password: "password123",
+      password_confirmation: "password123"
+    )
+    post admin_sessions_path, params: { password: "password123" }
+  end
+
+  test "should redirect to login when not authenticated" do
+    # Clear session
+    delete admin_sessions_path
+
+    get admin_posts_url
+    assert_redirected_to new_admin_sessions_path
   end
 
   test "should get index" do

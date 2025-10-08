@@ -1,6 +1,26 @@
 require "test_helper"
 
 class Admin::BlogsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    # Ensure a blog exists with password
+    Blog.delete_all
+    @blog = Blog.create!(
+      author_name: "Test Author",
+      password: "password123",
+      password_confirmation: "password123"
+    )
+    # Authenticate for tests
+    post admin_sessions_path, params: { password: "password123" }
+  end
+
+  test "should redirect to login when not authenticated" do
+    # Clear session
+    delete admin_sessions_path
+
+    get new_admin_blog_path
+    assert_redirected_to new_admin_sessions_path
+  end
+
   test "should get new when no blog exists" do
     Blog.delete_all
     get new_admin_blog_path
@@ -17,7 +37,7 @@ class Admin::BlogsControllerTest < ActionDispatch::IntegrationTest
     Blog.delete_all
 
     assert_difference("Blog.count", 1) do
-      post admin_blog_path, params: { blog: { title: "Test Blog", subtitle: "Test Subtitle", author_name: "Test Author" } }
+      post admin_blog_path, params: { blog: { title: "Test Blog", subtitle: "Test Subtitle", author_name: "Test Author", password: "password123", password_confirmation: "password123" } }
     end
 
     assert_redirected_to edit_admin_blog_path
