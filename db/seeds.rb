@@ -17,9 +17,11 @@ else
     title: "My Omablog",
     subtitle: "Thoughts, ideas, and stories",
     author_name: "John Doe",
-    author_bio: "A passionate developer sharing thoughts on web development, Ruby on Rails, and modern software engineering practices."
+    author_bio: "A passionate developer sharing thoughts on web development, Ruby on Rails, and modern software engineering practices.",
+    password: "qwerty",
+    password_confirmation: "qwerty"
   )
-  puts "Created blog"
+  puts "Created blog with password: qwerty"
 end
 
 # Clear existing posts
