@@ -11,11 +11,17 @@
     </div>
   <% end %>
 
-  <div id="posts" class="space-y-12">
-    <%= render @posts %>
-  </div>
+  <% if @posts.empty? && @page.first? %>
+    <div class="text-center py-16">
+      <p class="text-xl text-gray-600">There is nothing here yet! Come back later!</p>
+    </div>
+  <% else %>
+    <div id="posts" class="space-y-12">
+      <%= render @posts %>
+    </div>
 
-  <% unless @page.last? %>
-    <%= turbo_frame_tag "pagination", src: posts_path(page: @page.next_param, format: :turbo_stream), loading: :lazy %>
+    <% unless @page.last? %>
+      <%= turbo_frame_tag "pagination", src: posts_path(page: @page.next_param, format: :turbo_stream), loading: :lazy %>
+    <% end %>
   <% end %>
 </div>
