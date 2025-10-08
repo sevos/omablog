@@ -1,6 +1,7 @@
 class Post < ApplicationRecord
   has_rich_text :content
 
+  validates :title, presence: true
   validates :slug, uniqueness: true
 
   before_validation :generate_slug, on: :create

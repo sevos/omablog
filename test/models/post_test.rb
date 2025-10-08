@@ -1,6 +1,17 @@
 require "test_helper"
 
 class PostTest < ActiveSupport::TestCase
+  test "should require title" do
+    post = Post.new
+    assert_not post.valid?
+    assert_includes post.errors[:title], "can't be blank"
+  end
+
+  test "should be valid with title" do
+    post = Post.new(title: "Valid Post")
+    assert post.valid?
+  end
+
   test "should generate slug from title on create" do
     post = Post.new(title: "My First Blog Post")
     post.save
