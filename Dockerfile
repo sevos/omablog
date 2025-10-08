@@ -2,8 +2,8 @@
 # check=error=true
 
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t sevos_io_blog .
-# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name sevos_io_blog sevos_io_blog
+# docker build -t omablog .
+# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name omablog omablog
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
