@@ -4,3 +4,5 @@
 default:
   title: "My Omablog"
   subtitle: "Thoughts, ideas, and stories"
+  author_name: "John Doe"
+  author_bio: "A passionate developer sharing thoughts on web development."

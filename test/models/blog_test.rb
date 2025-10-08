@@ -16,26 +16,26 @@ class BlogTest < ActiveSupport::TestCase
     assert_equal "Thoughts, ideas, and stories", blog.subtitle
   end
 
-  test "should be valid with defaults" do
-    blog = Blog.new
+  test "should be valid with required fields" do
+    blog = Blog.new(author_name: "Test Author")
     assert blog.valid?
   end
 
   test "should allow creating first instance" do
-    blog = Blog.new
+    blog = Blog.new(author_name: "Test Author")
     assert blog.save
   end
 
   test "should prevent creating second instance" do
-    Blog.create!
-    second_blog = Blog.new
+    Blog.create!(author_name: "First Author")
+    second_blog = Blog.new(author_name: "Second Author")
 
     assert_not second_blog.valid?
     assert_includes second_blog.errors[:base], "Only one blog instance is allowed"
   end
 
   test "should allow updating existing instance" do
-    blog = Blog.create!
+    blog = Blog.create!(author_name: "Test Author")
     blog.title = "Updated Title"
     blog.subtitle = "Updated Subtitle"
 

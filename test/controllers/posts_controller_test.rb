@@ -12,7 +12,7 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     get posts_url
     assert_response :success
     assert_select "h2", @post.title
-    assert_select "h1", "Blog"
+    assert_select "h1", "My Omablog"
   end
 
   test "should get index with turbo_stream format" do

@@ -17,7 +17,7 @@ class Admin::BlogsControllerTest < ActionDispatch::IntegrationTest
     Blog.delete_all
 
     assert_difference("Blog.count", 1) do
-      post admin_blog_path, params: { blog: { title: "Test Blog", subtitle: "Test Subtitle" } }
+      post admin_blog_path, params: { blog: { title: "Test Blog", subtitle: "Test Subtitle", author_name: "Test Author" } }
     end
 
     assert_redirected_to edit_admin_blog_path

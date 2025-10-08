@@ -1,4 +1,5 @@
 class Blog < ApplicationRecord
+  validates :title, presence: true
   validates :author_name, presence: true
   validate :singleton_guard, on: :create
 
