@@ -2,20 +2,10 @@
   <%= render @posts %>
 <% end %>
 
-<% unless @page.last? %>
-  <%= turbo_stream.update "infinite-scroll" do %>
-    <script>
-      window.dispatchEvent(new CustomEvent('update-next-page', {
-        detail: { nextPage: '<%= posts_path(page: @page.next_param) %>' }
-      }));
-    </script>
-  <% end %>
+<% if @page.last? %>
+  <%= turbo_stream.remove "pagination" %>
 <% else %>
-  <%= turbo_stream.update "infinite-scroll" do %>
-    <script>
-      window.dispatchEvent(new CustomEvent('update-next-page', {
-        detail: { nextPage: null }
-      }));
-    </script>
+  <%= turbo_stream.replace "pagination" do %>
+    <%= turbo_frame_tag "pagination", src: posts_path(page: @page.next_param, format: :turbo_stream), loading: :lazy %>
   <% end %>
 <% end %>

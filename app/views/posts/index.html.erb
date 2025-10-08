@@ -4,18 +4,11 @@
     <p class="text-lg text-gray-600">Thoughts, ideas, and stories</p>
   </div>
 
-  <div data-controller="infinite-scroll"
-       data-infinite-scroll-next-page-value="<%= @page.last? ? '' : posts_path(page: @page.next_param) %>"
-       data-action="update-next-page@window->infinite-scroll#updateNextPage">
-
-    <div id="posts" class="space-y-12" data-infinite-scroll-target="posts">
-      <%= render @posts %>
-    </div>
-
-    <% unless @page.last? %>
-      <div data-infinite-scroll-target="sentinel" class="py-8 text-center text-gray-500">
-        Loading more posts...
-      </div>
-    <% end %>
+  <div id="posts" class="space-y-12">
+    <%= render @posts %>
   </div>
+
+  <% unless @page.last? %>
+    <%= turbo_frame_tag "pagination", src: posts_path(page: @page.next_param, format: :turbo_stream), loading: :lazy %>
+  <% end %>
 </div>

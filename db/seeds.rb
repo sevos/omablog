@@ -102,4 +102,31 @@ posts_data.each_with_index do |post_data, index|
   )
 end
 
+# Create additional posts to test pagination
+topics = [
+  "Web Performance", "Security", "DevOps", "Microservices", "GraphQL",
+  "TypeScript", "Docker", "Kubernetes", "Redis", "PostgreSQL",
+  "MongoDB", "React", "Vue.js", "Angular", "Svelte",
+  "Next.js", "Remix", "Astro", "Tailwind CSS", "Design Systems",
+  "Accessibility", "SEO", "Mobile Development", "Progressive Web Apps", "WebAssembly",
+  "Machine Learning", "AI Integration", "Serverless", "Edge Computing", "Web3"
+]
+
+30.times do |i|
+  Post.create!(
+    title: "Understanding #{topics[i % topics.length]} in Modern Development",
+    content: <<~HTML,
+      <h2>Introduction to #{topics[i % topics.length]}</h2>
+      <p>This is an automatically generated post about #{topics[i % topics.length]}. In the modern web development landscape, understanding #{topics[i % topics.length]} has become increasingly important.</p>
+      <p>Developers today need to stay current with emerging technologies and best practices. #{topics[i % topics.length]} represents an important piece of the puzzle in building robust, scalable applications.</p>
+      <h3>Key Concepts</h3>
+      <p>There are several important aspects to consider when working with #{topics[i % topics.length]}. Each brings its own challenges and opportunities for innovation.</p>
+      <p>By understanding the fundamentals and staying updated with the latest developments, you can make informed decisions about when and how to apply these concepts in your projects.</p>
+    HTML
+    published_at: (9 + i).days.ago,
+    created_at: (9 + i).days.ago,
+    updated_at: (9 + i).days.ago
+  )
+end
+
 puts "Created #{Post.count} blog posts"
