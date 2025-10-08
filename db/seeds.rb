@@ -2,6 +2,16 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
+# Create or update blog
+if Blog.exists?
+  blog = Blog.first
+  blog.update!(title: "My Omablog", subtitle: "Thoughts, ideas, and stories")
+  puts "Updated blog settings"
+else
+  Blog.create!(title: "My Omablog", subtitle: "Thoughts, ideas, and stories")
+  puts "Created blog"
+end
+
 # Clear existing posts
 Post.destroy_all
 

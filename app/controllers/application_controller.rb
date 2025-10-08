@@ -4,4 +4,13 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  before_action :load_blog
+
+  private
+
+  def load_blog
+    @blog = Blog.first
+    redirect_to new_admin_blog_path if @blog.nil?
+  end
 end

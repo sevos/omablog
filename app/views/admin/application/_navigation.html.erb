@@ -1,0 +1,24 @@
+<div class="p-6">
+  <h1 class="text-2xl font-bold mb-8">
+    <%= link_to "Omablog Admin", admin_posts_path, class: "hover:text-gray-300" %>
+  </h1>
+
+  <nav>
+    <ul class="space-y-2">
+      <li>
+        <%= link_to admin_posts_path, class: "block px-4 py-2 rounded hover:bg-gray-800 #{current_page?(admin_posts_path) ? 'bg-gray-800' : ''}" do %>
+          Posts
+        <% end %>
+      </li>
+      <li>
+        <%= link_to edit_admin_blog_path, class: "block px-4 py-2 rounded hover:bg-gray-800 #{current_page?(edit_admin_blog_path) ? 'bg-gray-800' : ''}" do %>
+          Blog Settings
+        <% end %>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="mt-8 pt-8 border-t border-gray-700">
+    <%= link_to "View Site", root_path, class: "block px-4 py-2 text-sm text-gray-400 hover:text-white", target: "_blank" %>
+  </div>
+</div>

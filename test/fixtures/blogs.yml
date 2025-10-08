@@ -1,0 +1,6 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Only one blog instance is allowed due to singleton pattern
+
+default:
+  title: "My Omablog"
+  subtitle: "Thoughts, ideas, and stories"
