@@ -1,16 +1,16 @@
 <article class="group" id="<%= dom_id(post) %>">
-  <%= link_to post_path(post), class: "block mb-3" do %>
-    <h2 class="text-3xl font-bold mb-3 text-gray-900 group-hover:text-blue-600 transition-colors leading-tight">
+  <%= link_to post_path(post), class: "block mb-4" do %>
+    <h2 class="text-3xl font-bold mb-4 text-gray-900 group-hover:text-blue-600 transition-colors leading-snug">
       <%= post.title %>
     </h2>
   <% end %>
 
-  <div class="text-sm text-gray-500 mb-4">
+  <div class="text-sm text-gray-500 mb-5">
     <%= post.published_at.strftime("%B %d, %Y") %>
   </div>
 
   <% if post.excerpt.present? %>
-    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+    <p class="text-lg text-gray-700 leading-loose mb-6 max-w-prose">
       <%= post.excerpt %>
     </p>
   <% end %>
@@ -24,5 +24,5 @@
         class: "text-sm text-gray-500 hover:text-red-600" %>
   </div>
 
-  <div class="mt-8 border-b border-gray-200"></div>
+  <div class="mt-10 border-b border-gray-200"></div>
 </article>
