@@ -5,10 +5,20 @@
 # Create or update blog
 if Blog.exists?
   blog = Blog.first
-  blog.update!(title: "My Omablog", subtitle: "Thoughts, ideas, and stories")
+  blog.update!(
+    title: "My Omablog",
+    subtitle: "Thoughts, ideas, and stories",
+    author_name: "John Doe",
+    author_bio: "A passionate developer sharing thoughts on web development, Ruby on Rails, and modern software engineering practices."
+  )
   puts "Updated blog settings"
 else
-  Blog.create!(title: "My Omablog", subtitle: "Thoughts, ideas, and stories")
+  Blog.create!(
+    title: "My Omablog",
+    subtitle: "Thoughts, ideas, and stories",
+    author_name: "John Doe",
+    author_bio: "A passionate developer sharing thoughts on web development, Ruby on Rails, and modern software engineering practices."
+  )
   puts "Created blog"
 end
 

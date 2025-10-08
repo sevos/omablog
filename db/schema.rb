@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_08_192238) do
+ActiveRecord::Schema[8.1].define(version: 2025_10_08_201924) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -50,6 +50,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_08_192238) do
   end
 
   create_table "blogs", force: :cascade do |t|
+    t.text "author_bio"
+    t.string "author_name", null: false
     t.datetime "created_at", null: false
     t.string "subtitle", default: "Thoughts, ideas, and stories"
     t.string "title", default: "My Omablog"

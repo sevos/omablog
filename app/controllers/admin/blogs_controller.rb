@@ -38,6 +38,6 @@ class Admin::BlogsController < Admin::ApplicationController
   private
 
   def blog_params
-    params.require(:blog).permit(:title, :subtitle)
+    params.require(:blog).permit(:title, :subtitle, :author_name, :author_bio)
   end
 end
