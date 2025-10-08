@@ -25,6 +25,9 @@ gem "lexxy", "~> 0.1.4.beta"
 # Infinite scroll pagination [https://github.com/basecamp/geared_pagination]
 gem "geared_pagination"
 
+# HTTP client for GitHub API [https://github.com/jnunemaker/httparty]
+gem "httparty"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

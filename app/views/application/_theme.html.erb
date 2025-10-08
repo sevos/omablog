@@ -1,0 +1,121 @@
+<% if @blog&.theme_colors.present? %>
+  <style>
+    :root {
+      /* Base colors from theme */
+      --theme-background: <%= @blog.theme_color(:background) || '#000000' %>;
+      --theme-text: <%= @blog.theme_color(:text) || '#ffffff' %>;
+      --theme-link: <%= @blog.theme_color(:blue) || '#4a9eff' %>;
+      --theme-accent: <%= @blog.theme_color(:cyan) || '#00d9ff' %>;
+
+      /* Syntax highlighting colors for Lexxy */
+      --lexxy-color-ink: <%= @blog.theme_color(:text) || '#ffffff' %>;
+      --lexxy-color-ink-inverted: <%= @blog.theme_color(:background) || '#000000' %>;
+      --lexxy-color-link: <%= @blog.theme_color(:blue) || '#4a9eff' %>;
+      --lexxy-color-canvas: <%= @blog.theme_color(:background) || '#000000' %>;
+      --lexxy-color-code-bg: <%= @blog.theme_color(:black) || '#1a1a1a' %>;
+
+      /* Code token colors */
+      --lexxy-color-code-token-att: <%= @blog.theme_color(:magenta) || '#ff79c6' %>;
+      --lexxy-color-code-token-comment: <%= @blog.theme_color(:white) || '#6272a4' %>;
+      --lexxy-color-code-token-function: <%= @blog.theme_color(:yellow) || '#f1fa8c' %>;
+      --lexxy-color-code-token-operator: <%= @blog.theme_color(:red) || '#ff5555' %>;
+      --lexxy-color-code-token-property: <%= @blog.theme_color(:cyan) || '#8be9fd' %>;
+      --lexxy-color-code-token-punctuation: <%= @blog.theme_color(:text) || '#f8f8f2' %>;
+      --lexxy-color-code-token-selector: <%= @blog.theme_color(:green) || '#50fa7b' %>;
+      --lexxy-color-code-token-variable: <%= @blog.theme_color(:yellow) || '#ffb86c' %>;
+    }
+
+    /* Apply theme colors to body and major elements */
+    body {
+      background-color: var(--theme-background) !important;
+      color: var(--theme-text) !important;
+    }
+
+    /* Links */
+    a {
+      color: var(--theme-link) !important;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--theme-text) !important;
+    }
+
+    /* Lexxy content specific styling */
+    .lexxy-content {
+      color: var(--theme-text) !important;
+    }
+
+    .lexxy-content a {
+      color: var(--theme-link) !important;
+    }
+
+    /* Code blocks */
+    .lexxy-content code,
+    .lexxy-content pre {
+      background-color: var(--lexxy-color-code-bg) !important;
+      color: var(--theme-text) !important;
+    }
+
+    .lexxy-content h1,
+    .lexxy-content h2,
+    .lexxy-content h3,
+    .lexxy-content h4,
+    .lexxy-content h5,
+    .lexxy-content h6 {
+      color: var(--theme-text) !important;
+    }
+
+    /* Override all common Tailwind text color classes */
+    .text-gray-50,
+    .text-gray-100,
+    .text-gray-200,
+    .text-gray-300,
+    .text-gray-400,
+    .text-gray-500,
+    .text-gray-600,
+    .text-gray-700,
+    .text-gray-800,
+    .text-gray-900,
+    .text-black {
+      color: var(--theme-text) !important;
+    }
+
+    /* Override all common Tailwind background classes */
+    .bg-white,
+    .bg-gray-50,
+    .bg-gray-100 {
+      background-color: var(--theme-background) !important;
+    }
+
+    /* Card/container backgrounds - slightly lighter */
+    .shadow,
+    .shadow-sm,
+    .shadow-md,
+    .shadow-lg {
+      background-color: <%= @blog.theme_color(:black) || '#1a1a1a' %> !important;
+      border-color: var(--theme-text) !important;
+      opacity: 0.2;
+    }
+
+    /* Button styles */
+    .bg-blue-600,
+    .bg-blue-700 {
+      background-color: var(--theme-link) !important;
+    }
+
+    .hover\:bg-blue-700:hover {
+      background-color: var(--theme-accent) !important;
+    }
+
+    /* Border colors */
+    .border-gray-200,
+    .border-gray-300 {
+      border-color: <%= @blog.theme_color(:black) || '#3c3836' %> !important;
+    }
+  </style>
+<% end %>
