@@ -4,7 +4,7 @@ Rails.application.routes.draw do
 
   # Admin routes
   namespace :admin do
-    resources :posts
+    resources :posts, except: [:show]
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

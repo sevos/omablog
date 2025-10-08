@@ -13,12 +13,6 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should show post" do
-    get admin_post_url(@post.id)
-    assert_response :success
-    assert_select "h1", @post.title
-  end
-
   test "should get new" do
     get new_admin_post_url
     assert_response :success
@@ -29,7 +23,7 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
       post admin_posts_url, params: { post: { title: "New Post", content: "<p>New content</p>" } }
     end
 
-    assert_redirected_to admin_post_url(Post.last.id)
+    assert_redirected_to admin_posts_url
   end
 
   test "should get edit" do
@@ -39,7 +33,7 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update post" do
     patch admin_post_url(@post.id), params: { post: { title: "Updated Title" } }
-    assert_redirected_to admin_post_url(@post.id)
+    assert_redirected_to admin_posts_url
 
     @post.reload
     assert_equal "Updated Title", @post.title

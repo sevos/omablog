@@ -18,7 +18,7 @@
         <% @posts.each do |post| %>
           <tr id="<%= dom_id(post) %>">
             <td class="px-6 py-4">
-              <%= link_to post.title, admin_post_path(post.id), class: "text-blue-600 hover:text-blue-800 font-medium" %>
+              <%= link_to post.title, post_path(post.slug), class: "text-blue-600 hover:text-blue-800 font-medium", target: "_blank", rel: "noopener" %>
             </td>
             <td class="px-6 py-4 text-sm text-gray-500">
               <%= post.published_at.strftime("%b %d, %Y %I:%M %p") %>
