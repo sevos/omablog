@@ -1,10 +1,10 @@
 Rails.application.routes.draw do
   # Public routes
-  resources :posts, only: [:index, :show]
+  resources :posts, only: [ :index, :show ]
 
   # Admin routes
   namespace :admin do
-    resources :posts, except: [:show]
+    resources :posts, except: [ :show ]
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

@@ -34,7 +34,7 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should show post using slug" do
-    get post_url(@post)
+    get post_url(@post.slug)
     assert_response :success
     assert_select "h1", @post.title
   end

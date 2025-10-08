@@ -1,6 +1,6 @@
 class PostsController < ApplicationController
   include GearedPagination::Controller
-  before_action :set_post, only: [:show]
+  before_action :set_post, only: [ :show ]
 
   def index
     @posts = set_page_and_extract_portion_from Post.published, ordered_by: { created_at: :desc, id: :desc }

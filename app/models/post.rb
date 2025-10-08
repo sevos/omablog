@@ -26,10 +26,6 @@ class Post < ApplicationRecord
     text.length > length ? "#{text[0...length].strip}..." : text
   end
 
-  def to_param
-    slug
-  end
-
   private
 
   def generate_slug

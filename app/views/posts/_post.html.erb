@@ -1,5 +1,5 @@
 <article class="group" id="<%= dom_id(post) %>">
-  <%= link_to post_path(post), class: "block mb-4" do %>
+  <%= link_to post_path(post.slug), class: "block mb-4" do %>
     <h2 class="text-3xl font-bold mb-4 text-gray-900 group-hover:text-blue-600 transition-colors leading-snug">
       <%= post.title %>
     </h2>
@@ -15,7 +15,7 @@
     </p>
   <% end %>
 
-  <%= link_to "Continue reading →", post_path(post), class: "text-blue-600 hover:text-blue-700 font-medium" %>
+  <%= link_to "Continue reading →", post_path(post.slug), class: "text-blue-600 hover:text-blue-700 font-medium" %>
 
   <div class="mt-10 border-b border-gray-200"></div>
 </article>
