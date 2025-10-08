@@ -23,10 +23,12 @@
 
   <body class="bg-gray-50">
     <div class="flex min-h-screen">
-      <!-- Sidebar -->
-      <aside class="w-64 bg-gray-900 text-white">
-        <%= render "admin/application/navigation" %>
-      </aside>
+      <% if session[:admin_authenticated] %>
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gray-900 text-white">
+          <%= render "admin/application/navigation" %>
+        </aside>
+      <% end %>
 
       <!-- Main content -->
       <main class="flex-1 p-8">
