@@ -1,4 +1,6 @@
 class Admin::BlogsController < Admin::ApplicationController
+  skip_before_action :require_authentication, only: [:new, :create]
+
   def new
     if Blog.exists?
       redirect_to edit_admin_blog_path
