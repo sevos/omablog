@@ -17,7 +17,7 @@ class Admin::BlogsControllerTest < ActionDispatch::IntegrationTest
     # Clear session
     delete admin_sessions_path
 
-    get new_admin_blog_path
+    get edit_admin_blog_path
     assert_redirected_to new_admin_sessions_path
   end
 
