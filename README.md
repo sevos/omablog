@@ -14,7 +14,7 @@ This project is designed to be deployed to your own VPS. Each user should mainta
 
 2. **Clone this repository as a bare repository:**
    ```bash
-   git clone --bare https://github.com/original-repo/omablog.git
+   git clone --bare https://github.com/sevos/omablog.git
    cd omablog.git
    ```
 
@@ -33,7 +33,7 @@ This project is designed to be deployed to your own VPS. Each user should mainta
 
 5. **Add the original repository as upstream remote:**
    ```bash
-   git remote add upstream https://github.com/original-repo/omablog.git
+   git remote add upstream https://github.com/sevos/omablog.git
    git remote set-url --push upstream DISABLE  # Prevent accidental pushes to upstream
    ```
 
