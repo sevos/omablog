@@ -7,6 +7,14 @@
       --theme-link: <%= @blog.theme_color(:blue) || '#4a9eff' %>;
       --theme-accent: <%= @blog.theme_color(:cyan) || '#00d9ff' %>;
 
+      /* Extended theme colors */
+      --theme-black: <%= @blog.theme_color(:black) || '#1a1a1a' %>;
+      --theme-red: <%= @blog.theme_color(:red) || '#ff5555' %>;
+      --theme-green: <%= @blog.theme_color(:green) || '#50fa7b' %>;
+      --theme-yellow: <%= @blog.theme_color(:yellow) || '#f1fa8c' %>;
+      --theme-magenta: <%= @blog.theme_color(:magenta) || '#ff79c6' %>;
+      --theme-white: <%= @blog.theme_color(:white) || '#ffffff' %>;
+
       /* Syntax highlighting colors for Lexxy */
       --lexxy-color-ink: <%= @blog.theme_color(:text) || '#ffffff' %>;
       --lexxy-color-ink-inverted: <%= @blog.theme_color(:background) || '#000000' %>;
