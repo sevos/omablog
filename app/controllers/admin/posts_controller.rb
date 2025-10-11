@@ -2,7 +2,7 @@ class Admin::PostsController < Admin::ApplicationController
   before_action :set_post, only: [ :edit, :update, :destroy ]
 
   def index
-    @posts = Post.order(created_at: :desc)
+    @posts = Post.order(Arel.sql("CASE WHEN published_at IS NULL THEN 0 ELSE 1 END, published_at DESC, created_at DESC"))
   end
 
   def new

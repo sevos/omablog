@@ -3,7 +3,7 @@ class PostsController < ApplicationController
   before_action :set_post, only: [ :show ]
 
   def index
-    @posts = set_page_and_extract_portion_from Post.published, ordered_by: { created_at: :desc, id: :desc }
+    @posts = set_page_and_extract_portion_from Post.published, ordered_by: { published_at: :desc, created_at: :desc }
 
     respond_to do |format|
       format.html

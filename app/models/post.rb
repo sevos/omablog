@@ -1,8 +1,6 @@
 class Post < ApplicationRecord
   has_rich_text :content
 
-  default_scope { order(Arel.sql("published_at DESC NULLS FIRST")) }
-
   validates :title, presence: true
   validates :slug, uniqueness: true
 
