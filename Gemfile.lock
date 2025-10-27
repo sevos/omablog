@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/basecamp/kamal.git
-  revision: 785d89a7b988945eb80cdfa9f1bac09f04cb310a
+  revision: bdf38a4af0e8aa2bbf603b62ebc6e0131514d4cd
   branch: main
   specs:
-    kamal (2.7.0)
+    kamal (2.8.1)
       activesupport (>= 7.0)
       base64 (~> 0.2)
       bcrypt_pbkdf (~> 1.0)
@@ -98,7 +98,7 @@ GEM
     base64 (0.3.0)
     bcrypt (3.1.20)
     bcrypt_pbkdf (1.1.1)
-    benchmark (0.4.1)
+    benchmark (0.5.0)
     bigdecimal (3.3.1)
     bindex (0.8.1)
     bootsnap (1.18.6)
