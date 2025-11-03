@@ -20,7 +20,7 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 
 # Rich text editor for Action Text [https://github.com/basecamp/lexxy]
-gem "lexxy", "~> 0.1.4.beta"
+gem "lexxy", "~> 0.1.14.beta"
 
 # Infinite scroll pagination [https://github.com/basecamp/geared_pagination]
 gem "geared_pagination"
